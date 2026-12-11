@@ -27,9 +27,9 @@ with each move so the person can follow along on the real cube.
 It runs in two places from one code base:
 
 - **Windows**, as an installed desktop app in its own window, the way Simple Chess in
-  `../SimpleChess` and the Repertoire Trainer in `../London` do (Tauri 2 over WebView2,
+  `../games/SimpleChess` and the Repertoire Trainer in `../London` do (Tauri 2 over WebView2,
   NSIS installer).
-- **iPad**, later, as a Home Screen app, the way Conquest in `../Conquest` does (a PWA
+- **iPad**, later, as a Home Screen app, the way Conquest in `../games/Conquest` does (a PWA
   served from Cloudflare Pages). The code is iPad-ready from the first phase. The
   Cloudflare work waits until Nick asks (C21).
 

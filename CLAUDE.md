@@ -3,9 +3,9 @@
 A Rubik's Cube solver. The user copies the colours of a real cube on to a 3D cube on
 the screen, presses Solve, and follows the moves in the box under it while the screen
 cube turns with each move. It runs as an installed Windows app (Tauri 2 over WebView2,
-like Simple Chess in `../SimpleChess` and the Repertoire Trainer in `../London`) and,
+like Simple Chess in `../games/SimpleChess` and the Repertoire Trainer in `../London`) and,
 later, as an iPad Home Screen app (a PWA on Cloudflare Pages, like Conquest in
-`../Conquest`), from one React, TypeScript and Vite code base. The shell, the theme,
+`../games/Conquest`), from one React, TypeScript and Vite code base. The shell, the theme,
 the settings helpers, the installer and the testing rules are copied from those apps.
 
 Current state: specified and planned 2026-09-11. Phase 0 (the scaffold: the header,
@@ -164,7 +164,7 @@ Nick had to double-click the `.cmd` himself. Releases before 1.2.2 carried publi
   `Co-Authored-By: <the model you are> <noreply@anthropic.com>`. PowerShell 5.1
   mangles some multi-line messages: write the message to a scratch file and use
   `git commit -F` when in doubt.
-- Never change anything under `../London`, `../SimpleChess` or `../Conquest`. Read
+- Never change anything under `../London`, `../games/SimpleChess` or `../games/Conquest`. Read
   and copy only.
 - Builders never push. The orchestrator pushes `main` and tags at Nick's request, as it
   did for the public release on 2026-10-24; Nick pushes otherwise.

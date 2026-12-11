@@ -29,7 +29,7 @@ phase.
 
 1. **Work on `main`, in this folder, and never push.** There is no worktree. Nick
    pushes.
-2. **Never change anything under `../London`, `../SimpleChess` or `../Conquest`.** You
+2. **Never change anything under `../London`, `../games/SimpleChess` or `../games/Conquest`.** You
    read them and copy from them. If a copied file has a fault, fix the copy and record
    the fault in the phase notes so the orchestrator can carry it back.
 3. **Ask Nick rather than guess.** When the specification and this plan do not say
@@ -93,13 +93,13 @@ phase.
 **Goal: `npm run dev` opens a page titled Cuber with the version and the theme
 toggle, `npx vitest run` is green, `npm run build` produces `dist/`.**
 
-Read first: `../SimpleChess/docs/simple-chess-build-plan.md` phase 0 (the same
-scaffold, done a day earlier: if it has been built, copy from `../SimpleChess`
+Read first: `../games/SimpleChess/docs/simple-chess-build-plan.md` phase 0 (the same
+scaffold, done a day earlier: if it has been built, copy from `../games/SimpleChess`
 instead of from `../London` where the two differ, and say which you used);
 `../London/package.json`, `vite.config.ts`, the three `tsconfig*.json`,
 `.oxlintrc.json`, `.gitignore`, `index.html`, `src/main.tsx`, `src/index.css`,
 `src/globals.d.ts`, `src/version.test.ts`, `src/ui/theme.ts`, `src/ui/app.css`,
-`docs/testing.md`; `../Conquest/index.html`, `.node-version`, `.vscode/`.
+`docs/testing.md`; `../games/Conquest/index.html`, `.node-version`, `.vscode/`.
 
 - [x] 0.1 `git init`. `package.json`: name `cuber`, version `0.1.0`, `"type":
       "module"`, description "Solves a Rubik's Cube from its colours". Scripts:
@@ -159,7 +159,7 @@ instead of from `../London` where the two differ, and say which you used);
 runs, and nothing has changed on screen.**
 
 Read first: spec 6 and 7 in full; `../London/src/ui/prefs.ts` (the four helpers);
-`../Conquest/src/ui/remembered-setup.ts` and its test (checking a stored value on
+`../games/Conquest/src/ui/remembered-setup.ts` and its test (checking a stored value on
 the way back). Get cubejs 1.3.2 with `npm pack cubejs@1.3.2` into a scratch folder
 outside the repository (do not `npm install` it), and read `lib/cube.js` lines 1 to
 120 (the tables), `fromString`, `asString`, `move`, `isSolved`, and `lib/solve.js`
@@ -242,7 +242,7 @@ under twenty seconds. No screenshot: nothing changed on screen.
 both views, see the counts and the validation sentences, reset, and find the cube
 still there after a reload.**
 
-Read first: spec 4, 5 and 6.4; `../Conquest/src/ui/styles.css` (safe-area padding
+Read first: spec 4, 5 and 6.4; `../games/Conquest/src/ui/styles.css` (safe-area padding
 on `.board-page`, the 900 px breakpoint, `touch-action: manipulation`);
 `../London/src/ui/Play.tsx` for the button row styles. (Version 1 of this plan
 named Conquest's `taps.ts` as a long-press helper. It is not one: it decides what
@@ -389,7 +389,7 @@ DOM test of C19 is present.
 exists, and the layout holds at all three viewports.**
 
 Read first: spec 15; `../London/src/ui/Diagnostics.tsx` (dev-only pattern);
-`../SimpleChess/src/dev/` if it exists by now (the same pattern, copy it);
+`../games/SimpleChess/src/dev/` if it exists by now (the same pattern, copy it);
 `../London/scripts/packaged-eval.mjs`.
 
 - [x] 4.1 `src/dev/scenes.ts`: the six scenes of spec 15.1 as data, built through
@@ -468,9 +468,9 @@ Read first: `../London/src-tauri/` in full, `scripts/check-uninstall-hook.mjs`,
 **Goal: the built app installs to an iPad Home Screen and solves a cube with no
 internet. Not started until Nick asks.**
 
-Read first: `../Conquest/vite.config.ts`, `src/ui/useUpdate.ts`, `UpdateBanner.tsx`,
+Read first: `../games/Conquest/vite.config.ts`, `src/ui/useUpdate.ts`, `UpdateBanner.tsx`,
 `updates.ts` and `updates.test.ts`, `tools/make-icons.mjs`, `docs/conquest-deploy.md`,
-`../SimpleChess/docs/simple-chess-deploy.md` if it exists, spec 12.
+`../games/SimpleChess/docs/simple-chess-deploy.md` if it exists, spec 12.
 
 - [x] 6.1 `tools/make-icons.mjs` adapted from Conquest's: reads `public/icon.svg`,
       writes `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (180),
@@ -593,7 +593,7 @@ what is left. The orchestrator's review adds its gate findings under them.
 ### Phase 0 - builder notes (2026-09-11)
 
 **Which origin.** Simple Chess had finished the same scaffold and passed its review gate
-0 the same day, so, per the chip, files were copied from `../SimpleChess` where it
+0 the same day, so, per the chip, files were copied from `../games/SimpleChess` where it
 differs from London. It differs in two ways that matter: `version.test.ts` carries
 `/// <reference types="node" />` (London's copy compiles only because another London
 test pulls node types in), and `theme.ts`'s comment no longer speaks of the trainer's
@@ -642,9 +642,9 @@ Screenshots).
   reading "Dark" named "Switch to the dark theme". Pressed again, back to dark.
   `scrollWidth` 800 against `innerWidth` 800 in both themes. The pane's storage was
   cleared afterwards and the viewport reset.
-- `git -C ../London status` and `git -C ../Conquest status` show only what was there
+- `git -C ../London status` and `git -C ../games/Conquest status` show only what was there
   before (`grep.exe.stackdump`, `tsconfig.tsbuildinfo`, as Simple Chess's notes
-  recorded). `../SimpleChess` is clean.
+  recorded). `../games/SimpleChess` is clean.
 
 **Screenshots.** Both themes were screenshotted in the pane at 800 by 1000 and looked
 at: the name, the faint version beside it, the toggle at the right behind its rule, and
@@ -700,7 +700,7 @@ Nothing to refactor.
   adapted file's diff against Simple Chess is exactly the change its origin line
   names. No em dashes under `src/`. `package.json` and the lock file carry no
   `file:` entry and `node_modules/cuber` is gone, so the `--prefix` incident is
-  cleaned up. `../London`, `../Conquest` and `../SimpleChess` are untouched.
+  cleaned up. `../London`, `../games/Conquest` and `../games/SimpleChess` are untouched.
 - **Both commits carry the trailer** naming Claude Opus 5, with bodies that say why.
 - **The screenshot-file ruling is carried into rule 7** above. Future chips ask for
   what was seen and the numbers, never for file names.
